@@ -6,88 +6,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ANKIT ONLINE STORE</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f5f5f5;color:#222}
-header{background:#171717;color:white;padding:22px;text-align:center}
-header h1{margin:0;color:#ffcc33}
-nav{background:#292929;padding:12px;text-align:center}
-nav a{color:white;text-decoration:none;margin:10px}
-.hero{background:#ffe6b3;padding:35px 15px;text-align:center}
-.hero h2{font-size:28px}
-.container{padding:20px;max-width:1000px;margin:auto}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.product{background:white;border-radius:12px;padding:15px;text-align:center;box-shadow:0 2px 8px #ddd}
-.photo{font-size:55px;background:#f2f2f2;padding:20px;border-radius:10px}
-button{background:#159447;color:white;border:0;padding:12px;border-radius:7px;width:100%;font-size:15px}
-footer{background:#171717;color:white;text-align:center;padding:20px;margin-top:30px}
-@media(max-width:450px){.products{grid-template-columns:1fr}}
+body{font-family:Arial;background:#f5f5f5;margin:0;text-align:center}
+header{background:#222;color:white;padding:20px}
+.products{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;padding:20px}
+.product,.order{background:white;padding:20px;border-radius:12px;max-width:300px;flex:1}
+.price{color:green;font-size:24px;font-weight:bold}
+input,select,textarea{width:90%;padding:12px;margin:8px;border:1px solid #ccc;border-radius:7px}
+button{background:#128c45;color:white;border:0;padding:14px 25px;border-radius:8px;font-size:17px}
 </style>
 </head>
 <body>
 
 <header>
 <h1>ANKIT ONLINE STORE</h1>
-<p>आपकी पसंद, हमारा विश्वास ❤️</p>
+<p>Crochet & Sweater Collection</p>
 </header>
 
-<nav>
-<a href="#">Home</a>
-<a href="#products">Products</a>
-<a href="#contact">Contact</a>
-</nav>
-
-<section class="hero">
-<h2>Welcome To Ankit Online Store</h2>
-<p>हर तरह के सामान की ऑनलाइन खरीदारी</p>
-</section>
-
-<div class="container" id="products">
-<h2>Our Products</h2>
-
 <div class="products">
-
 <div class="product">
-<div class="photo">🧶</div>
-<h3>Crochet Items</h3>
-<p>सुंदर Crochet सामान</p>
-<button onclick="order('Crochet Items')">Order Now</button>
+<h2>Crochet</h2>
+<p class="price">₹299</p>
 </div>
 
 <div class="product">
-<div class="photo">👕</div>
-<h3>Fashion</h3>
-<p>Fashion Collection</p>
-<button onclick="order('Fashion')">Order Now</button>
-</div>
-
-<div class="product">
-<div class="photo">👜</div>
-<h3>Bags</h3>
-<p>Beautiful Bags</p>
-<button onclick="order('Bags')">Order Now</button>
-</div>
-
-<div class="product">
-<div class="photo">🎁</div>
-<h3>Gift Items</h3>
-<p>Special Gift Collection</p>
-<button onclick="order('Gift Items')">Order Now</button>
-</div>
-
+<h2>Sweater</h2>
+<p class="price">₹499</p>
 </div>
 </div>
 
-<footer id="contact">
-<h3>ANKIT ONLINE STORE</h3>
-<p>Online Shopping Store</p>
-<p>Delhi | India</p>
-<p>Contact: WhatsApp पर ऑर्डर करें</p>
-</footer>
+<div class="order">
+<h2>Place Your Order</h2>
+
+<form id="orderForm">
+<input id="name" placeholder="आपका नाम" required>
+<input id="phone" placeholder="मोबाइल नंबर" type="tel" required>
+<select id="product" required>
+<option value="">प्रोडक्ट चुनें</option>
+<option value="Crochet - ₹299">Crochet - ₹299</option>
+<option value="Sweater - ₹499">Sweater - ₹499</option>
+</select>
+<textarea id="address" placeholder="पूरा डिलीवरी पता" required></textarea>
+<button type="submit">Order Now</button>
+</form>
+</div>
 
 <script>
-function order(product){
-alert("आपने "+product+" चुना है। WhatsApp नंबर जोड़ने के लिए स्टोर मालिक से संपर्क करें।");
-}
+document.getElementById("orderForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let product=document.getElementById("product").value;
+let address=document.getElementById("address").value;
+
+let message="NEW ORDER%0A"+
+"Name: "+encodeURIComponent(name)+"%0A"+
+"Mobile: "+encodeURIComponent(phone)+"%0A"+
+"Product: "+encodeURIComponent(product)+"%0A"+
+"Address: "+encodeURIComponent(address);
+
+let whatsapp="https://wa.me/918146842139?text="+message;
+window.open(whatsapp,"_blank");
+});
 </script>
 
 </body>
